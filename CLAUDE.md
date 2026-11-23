@@ -26,6 +26,8 @@ galleries silently render their "no photos" empty state when opened directly fro
 | `index.html` | Landing page — hand-drawn bookshelf on `<canvas>`, drawn by `js/shelf.js` on top of `js/rough.js` |
 | `about.html` | Prose page with handwritten margin annotations positioned absolutely |
 | `research.html` | Research, writing, and analysis, filed into a Democracy / AI / Analytics Venn diagram drawn by `js/venn.js` |
+| `essays.html` | Essay log, set as a contents page: title, dotted leader, month and year, with the subtitle beneath |
+| `essays/*.html` | One page per essay, typeset like a book. Text is verbatim from the original Substack posts |
 | `portfolio.html` | Landing page offering two choices, websites or photography, each shown as a stack that fans out on hover |
 | `websites.html` | Website-design cards, each screenshot in a hand-drawn browser frame |
 | `photography.html` | Photo gallery |
@@ -126,6 +128,23 @@ democracy & ai, ai & analytics, and the center; `democracy-ai` shows that lens p
 Those regions fill with the `--highlight` wash (hover previews the same set), the list filters to
 them, starting with the region picked, and the pick is mirrored to the hash
 (`/research.html#analytics`) so links are shareable.
+
+## Adding an essay
+
+Essays live on the site, not on Substack, and the site never links to Substack. To add one:
+
+1. Copy an existing `essays/<slug>.html` and replace the `<title>`, description, canonical,
+   og:url, og:image, `h1`, `.essay-subtitle` and `<time class="essay-date">` (full month and year).
+2. Put the text in `.essay-text` as plain `<p>` paragraphs, with only `em`, `strong`, `a` and
+   `sup` inline. No images, and no Substack sign-up lines. Paragraphs are indented and have no
+   gap between them, except the first paragraph. That's handled in CSS, so don't add classes.
+3. Add a row at the top of the `ol.essay-toc` in `essays.html`, copying an existing `li`: short
+   month (`Aug 2026`), title, and the same subtitle as the essay page.
+4. Add an `.entry` to the Essays group in `research.html` (`essay, Mon YYYY`), and add the page
+   to `sitemap.xml`.
+
+Essay styles are the `ESSAYS` section of `css/style.css`. Essay pages are one directory down, so
+every asset path in them is root-absolute (`/css/style.css`).
 
 ## Adding a website
 

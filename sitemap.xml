@@ -16,6 +16,31 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yrkhan.com/essays.html</loc>
+    <lastmod>2026-11-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yrkhan.com/essays/a-case-for-compulsory-voting.html</loc>
+    <lastmod>2026-11-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yrkhan.com/essays/the-right-against-ai.html</loc>
+    <lastmod>2026-11-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yrkhan.com/essays/we-didnt-have-to-build-ai-like-this.html</loc>
+    <lastmod>2026-11-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yrkhan.com/essays/reflections-on-hiroshima.html</loc>
+    <lastmod>2026-11-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://yrkhan.com/portfolio.html</loc>
     <lastmod>2026-11-16</lastmod>
     <priority>0.8</priority>

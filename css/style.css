@@ -247,6 +247,66 @@ body {
   outline: 2px solid var(--ink3); outline-offset: 3px; border-radius: 2px;
 }
 
+/* ============ ESSAYS (essays.html log + essays/*.html) ============ */
+/* The log is a book's contents page: title, dotted leader, month; the subtitle sits beneath. */
+.essay-toc { list-style: none; margin-top: 1.5rem; }
+.essay-toc li + li { margin-top: 1.6rem; }
+.content-body .essay-toc a { display: block; color: var(--ink); text-decoration: none; }
+.essay-toc-line { display: flex; align-items: baseline; gap: 0.6rem; }
+.essay-toc-title {
+  font-family: var(--serif); font-size: 1.5rem; line-height: 1.25;
+  flex: 0 1 auto; transition: color 0.15s;
+}
+.essay-toc-leader {
+  flex: 1 1 2rem; min-width: 2rem;
+  border-bottom: 1.5px dotted var(--ink4);
+  transform: translateY(-0.3rem);
+}
+.essay-toc-date {
+  font-family: var(--body); font-style: italic; font-size: 1rem; color: var(--ink3);
+  white-space: nowrap; font-variant-numeric: oldstyle-nums;
+}
+.essay-toc-sub {
+  display: block; margin-top: 0.3rem; text-wrap: pretty;
+  font-family: var(--body); font-style: italic; font-size: 1.02rem; line-height: 1.45; color: var(--ink3);
+}
+.content-body .essay-toc a:hover .essay-toc-title,
+.content-body .essay-toc a:focus-visible .essay-toc-title { color: var(--link); }
+.content-body .essay-toc a:focus-visible { outline: 2px solid var(--ink3); outline-offset: 4px; }
+
+/* An essay is set like a printed book: no space between paragraphs, indented first lines. */
+.content-body.essay { max-width: 700px; }
+.content-body.essay h1 { display: block; margin-bottom: 0.6rem; font-size: 2.5rem; }
+.content-body.essay h1::after { display: none; }
+.content-body .essay-subtitle {
+  font-family: var(--body); font-style: italic; font-size: 1.25rem; line-height: 1.4;
+  color: var(--ink3); margin: 0;
+}
+.content-body .essay-date {
+  margin: 0.9rem 0 2.8rem;
+  font-family: var(--body); font-style: italic; font-size: 0.95rem; color: var(--ink4);
+  font-variant-numeric: oldstyle-nums;
+}
+.essay-text { font-variant-numeric: oldstyle-nums; hyphens: auto; -webkit-hyphens: auto; }
+.content-body .essay-text p {
+  font-size: 1.18rem; line-height: 1.65; color: var(--ink);
+  margin: 0; text-indent: 1.5em;
+}
+.content-body .essay-text > p:first-child { text-indent: 0; }
+.content-body .essay-text a {
+  color: inherit;
+  text-decoration: underline; text-decoration-color: var(--link-soft);
+  text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.content-body .essay-text a:hover { color: var(--link); text-decoration-color: var(--link); }
+.essay-text sup { font-size: 0.65em; line-height: 0; }
+.essay-end { display: block; width: 44px; height: 10px; margin: 3rem auto 0; color: var(--ink4); }
+.content-body .essay-back {
+  display: block; margin-top: 2.5rem; text-align: center;
+  font-family: var(--body); font-style: italic; font-size: 1rem; color: var(--ink3);
+}
+.content-body .essay-back:hover { color: var(--ink); }
+
 /* ============ RESPONSIVE ============ */
 @media (max-width: 768px) {
   .content-nav { padding: 0.7rem 1rem; }
@@ -257,6 +317,16 @@ body {
   .entry { grid-template-columns: 1fr; gap: 0.2rem; }
   .entry-title { font-size: 0.97rem; }
   .entry-meta { font-size: 0.78rem; }
+  .content-body.essay h1 { font-size: 1.9rem; }
+  .content-body .essay-subtitle { font-size: 1.1rem; }
+  .content-body .essay-text p { font-size: 1.08rem; line-height: 1.62; }
+}
+
+@media (max-width: 600px) {
+  .essay-toc-line { flex-direction: column; gap: 0.15rem; }
+  .essay-toc-leader { display: none; }
+  .essay-toc-title { font-size: 1.3rem; }
+  .essay-toc-date { font-size: 0.9rem; }
 }
 
 @media (max-width: 480px) {
@@ -265,4 +335,6 @@ body {
   .content-body h2 { font-size: 1.2rem; }
   .content-body p { font-size: 1rem; line-height: 1.7; }
   .entry-title { font-size: 0.95rem; }
+  .content-body.essay h1 { font-size: 1.6rem; }
+  .content-body .essay-text p { font-size: 1.05rem; line-height: 1.6; }
 }
