@@ -413,14 +413,7 @@
   <nav class="site-nav">
     <a href="about.html">About Me</a>
     <span class="sep">&ndash;</span>
-    <span class="nav-item">
-      <a href="research.html">Research</a>
-      <div class="nav-dropdown">
-        <a href="research.html#democracy">Democracy</a>
-        <a href="research.html#ai">AI</a>
-        <a href="research.html#analytics">Analytics</a>
-      </div>
-    </span>
+    <a href="research.html">Research</a>
     <span class="sep">&ndash;</span>
     <a href="essays.html">Essays</a>
     <span class="sep">&ndash;</span>
@@ -448,7 +441,7 @@
     <img class="intro-photo" src="assets/img/yasi-image.jpg" alt="Yasi Khan">
   </div>
 
-  <!-- Bookshelf: camera, 4 books, phone -->
+  <!-- Bookshelf: camera, 4 books (matching the menu), phone -->
   <div class="scene" id="scene">
     <canvas id="shelfCanvas"></canvas>
 
@@ -461,40 +454,32 @@
 
     <!-- About Me (leaning right) -->
     <a class="scene-img book-img" id="aboutBook" href="about.html"
-       style="left: 35%; bottom: 25%; width: 6%; height: 44%; transform: rotate(8deg); transform-origin: bottom left; z-index: 10;"
+       style="left: 39%; bottom: 25%; width: 6%; height: 44%; transform: rotate(8deg); transform-origin: bottom left; z-index: 10;"
        data-label="about me" aria-label="About Me">
       <img src="assets/img/book-sketch.png" alt="">
       <span class="book-spine-label">about me</span>
     </a>
 
-    <!-- Research: one book per circle of the Venn -->
-    <a class="scene-img book-img" id="democracyBook" href="research.html#democracy"
-       style="left: 43%; bottom: 25%; width: 7%; height: 54%; z-index: 15;"
-       data-label="democracy" aria-label="Research: democracy">
+    <a class="scene-img book-img" id="researchBook" href="research.html"
+       style="left: 47%; bottom: 25%; width: 7%; height: 54%; z-index: 15;"
+       data-label="research" aria-label="Research">
       <img src="assets/img/book-sketch.png" alt="">
-      <span class="book-spine-label">democracy</span>
+      <span class="book-spine-label">research</span>
     </a>
 
-    <a class="scene-img book-img" id="aiBook" href="research.html#ai"
-       style="left: 50.5%; bottom: 25%; width: 6%; height: 49%; z-index: 16;"
-       data-label="artificial intelligence" aria-label="Research: AI">
+    <a class="scene-img book-img" id="essaysBook" href="essays.html"
+       style="left: 54.5%; bottom: 25%; width: 6.5%; height: 49%; z-index: 16;"
+       data-label="essays" aria-label="Essays">
       <img src="assets/img/book-sketch.png" alt="">
-      <span class="book-spine-label">ai</span>
+      <span class="book-spine-label">essays</span>
     </a>
 
-    <a class="scene-img book-img" id="analyticsBook" href="research.html#analytics"
-       style="left: 57%; bottom: 25%; width: 6.5%; height: 52%; z-index: 17;"
-       data-label="analytics" aria-label="Research: analytics">
+    <!-- Portfolio (leaning left) -->
+    <a class="scene-img book-img" id="portfolioBook" href="portfolio.html"
+       style="left: 62%; bottom: 25%; width: 6.5%; height: 50%; transform: rotate(-8deg); transform-origin: bottom right; z-index: 19;"
+       data-label="portfolio" aria-label="Portfolio">
       <img src="assets/img/book-sketch.png" alt="">
-      <span class="book-spine-label">analytics</span>
-    </a>
-
-    <!-- Websites (leaning left) -->
-    <a class="scene-img book-img" id="websitesBook" href="websites.html"
-       style="left: 65%; bottom: 25%; width: 6%; height: 46%; transform: rotate(-8deg); transform-origin: bottom right; z-index: 19;"
-       data-label="websites" aria-label="Portfolio: websites">
-      <img src="assets/img/book-sketch.png" alt="">
-      <span class="book-spine-label">websites</span>
+      <span class="book-spine-label">portfolio</span>
     </a>
 
     <!-- Phone (right end) -->

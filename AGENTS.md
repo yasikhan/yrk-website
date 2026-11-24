@@ -131,7 +131,7 @@ them, starting with the region picked, and the pick is mirrored to the hash
 
 Copy an `article.site` in `websites.html`. It holds an `a.site-frame` with `.site-url` and a
 screenshot in `assets/img/sites/`, then `.site-head`, `.site-desc`, and `.site-foot` with
-`.entry-outputs` and `.project-card-tags` (`data-kind` `lang` / `subject`). The browser frame
+`.entry-outputs` and `.site-langs` (one `code.site-lang` per language, no subject tags). The browser frame
 around the screenshot is drawn by `js/frames.js` at runtime and resizes itself. Screenshots were taken
 with headless Chrome at 1280×800 and saved as 960px-wide JPEG. Newest-first.
 

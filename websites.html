@@ -48,17 +48,21 @@
     flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem;
   }
   .site-foot .entry-outputs { margin-top: 0; }
-  .project-card-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-  .project-tag {
-    font-family: var(--mono); font-size: 0.6rem;
-    padding: 0.12rem 0.45rem; border-radius: 3px;
+  /* Languages, set like inline code */
+  .site-langs { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  .site-lang {
+    font-family: var(--mono); font-size: 0.68rem; line-height: 1.4;
+    color: var(--ink2);
+    background: rgba(26, 26, 26, 0.045);
+    border: 1px solid rgba(26, 26, 26, 0.12);
+    border-radius: 2px;
+    padding: 0.05rem 0.4rem;
   }
-  .project-tag[data-kind="lang"] { color: #4a6741; background: rgba(90, 130, 80, 0.15); }
-  .project-tag[data-kind="subject"] { color: var(--ink3); background: var(--highlight); }
 
   @media (max-width: 768px) {
     .sites { gap: 3rem; margin-top: 2rem; }
     .site-foot { flex-direction: column; align-items: flex-start; }
+    .site-lang { font-size: 0.72rem; }
   }
 </style>
 </head>
@@ -88,7 +92,7 @@
         <div class="site-desc">Website for Stanford's AI Governance Lab, an interdisciplinary research center between Stanford HAI and Stanford Law School.</div>
         <div class="site-foot">
           <div class="entry-outputs"><a href="https://aigovlab.stanford.edu/" class="entry-output" data-type="website">website</a></div>
-          <div class="project-card-tags"><span class="project-tag" data-kind="lang">html/css</span><span class="project-tag" data-kind="subject">ai governance</span><span class="project-tag" data-kind="subject">design</span></div>
+          <div class="site-langs"><code class="site-lang">jekyll</code><code class="site-lang">html/css</code><code class="site-lang">javascript</code></div>
         </div>
       </article>
       <article class="site">
@@ -97,7 +101,7 @@
         <div class="site-desc">Beli for books: a way to rank and determine your favorite books using binary search.</div>
         <div class="site-foot">
           <div class="entry-outputs"><a href="https://literatusapp.com" class="entry-output" data-type="website">website</a></div>
-          <div class="project-card-tags"><span class="project-tag" data-kind="lang">python</span><span class="project-tag" data-kind="lang">javascript</span><span class="project-tag" data-kind="subject">literature</span><span class="project-tag" data-kind="subject">humanities</span></div>
+          <div class="site-langs"><code class="site-lang">html/css</code><code class="site-lang">python</code><code class="site-lang">javascript</code></div>
         </div>
       </article>
       <article class="site">
@@ -106,7 +110,7 @@
         <div class="site-desc">A website tracking my progress towards seeing all 37 extant Vermeers.</div>
         <div class="site-foot">
           <div class="entry-outputs"><a href="https://seekingvermeer.com/" class="entry-output" data-type="website">website</a><a href="https://github.com/yasikhan/vermeer" class="entry-output" data-type="repo">repo</a></div>
-          <div class="project-card-tags"><span class="project-tag" data-kind="lang">javascript</span><span class="project-tag" data-kind="lang">python</span><span class="project-tag" data-kind="subject">art history</span><span class="project-tag" data-kind="subject">design</span></div>
+          <div class="site-langs"><code class="site-lang">html/css</code><code class="site-lang">javascript</code><code class="site-lang">python</code></div>
         </div>
       </article>
       <article class="site">
@@ -115,7 +119,7 @@
         <div class="site-desc">Course website for <em>Governing Artificial Intelligence</em> (CS283 / LAW4052), a cross-listed Stanford course on AI law, policy, and institutions, with the lecture schedule, readings, assignments, and sections.</div>
         <div class="site-foot">
           <div class="entry-outputs"><a href="https://cs-ai-governance.github.io/cs-283-website/" class="entry-output" data-type="website">website</a></div>
-          <div class="project-card-tags"><span class="project-tag" data-kind="lang">jekyll</span><span class="project-tag" data-kind="lang">html/css</span><span class="project-tag" data-kind="subject">ai governance</span><span class="project-tag" data-kind="subject">teaching</span></div>
+          <div class="site-langs"><code class="site-lang">jekyll</code><code class="site-lang">html/css</code><code class="site-lang">javascript</code></div>
         </div>
       </article>
       <article class="site">
@@ -124,7 +128,7 @@
         <div class="site-desc">Personal website designed entirely from scratch. Uses custom handwriting fonts and sketch-style aesthetic.</div>
         <div class="site-foot">
           <div class="entry-outputs"><a href="https://github.com/yasikhan/yrk-website" class="entry-output" data-type="repo">repo</a></div>
-          <div class="project-card-tags"><span class="project-tag" data-kind="lang">html/css</span><span class="project-tag" data-kind="lang">javascript</span><span class="project-tag" data-kind="subject">design</span><span class="project-tag" data-kind="subject">personal</span></div>
+          <div class="site-langs"><code class="site-lang">html/css</code><code class="site-lang">javascript</code></div>
         </div>
       </article>
       <article class="site">
@@ -133,7 +137,7 @@
         <div class="site-desc">An inflation calculator that uses the gold/silver standard instead of the typical CPI multiplier to offer a better comparison between today's prices vs. historical ones.</div>
         <div class="site-foot">
           <div class="entry-outputs"><a href="https://yasikhan.github.io/inflation-calculator/" class="entry-output" data-type="website">website</a><a href="https://github.com/yasikhan/inflation-calculator" class="entry-output" data-type="repo">repo</a></div>
-          <div class="project-card-tags"><span class="project-tag" data-kind="lang">javascript</span><span class="project-tag" data-kind="lang">python</span><span class="project-tag" data-kind="subject">economics</span><span class="project-tag" data-kind="subject">monetary history</span></div>
+          <div class="site-langs"><code class="site-lang">html/css</code><code class="site-lang">javascript</code><code class="site-lang">python</code></div>
         </div>
       </article>
       <article class="site">
@@ -142,7 +146,7 @@
         <div class="site-desc">Open-source academic website template that follows LaTeX conventions, easy to build using GitHub Pages.</div>
         <div class="site-foot">
           <div class="entry-outputs"><a href="https://yasikhan.github.io/latex-website/index.html" class="entry-output" data-type="website">website</a><a href="https://github.com/yasikhan/latex-website" class="entry-output" data-type="repo">repo</a></div>
-          <div class="project-card-tags"><span class="project-tag" data-kind="lang">html/css</span><span class="project-tag" data-kind="lang">javascript</span><span class="project-tag" data-kind="subject">design</span><span class="project-tag" data-kind="subject">open source</span></div>
+          <div class="site-langs"><code class="site-lang">html/css</code><code class="site-lang">javascript</code></div>
         </div>
       </article>
 </div>
