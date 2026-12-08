@@ -165,3 +165,7 @@ Content pages share a header: `nav.content-nav` with the `← homepage` link on 
 current one. Websites and Photography sit under Portfolio as `<li class="sub">` items.
 `js/nav.js` (loaded just before `</body>`) handles open/close. The menu list is
 repeated in each page — when adding a page, add it to every page's list.
+
+Text pages use the plain 640px `.content-body` column. Pages that need room (research, portfolio,
+websites, photography) add the `wide` class (`content-body wide`, 1180px) so their headings share
+one left edge — don't give a page its own `max-width` on `.content-body`.
