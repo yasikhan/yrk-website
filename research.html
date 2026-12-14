@@ -136,6 +136,9 @@
   .type-filter[aria-pressed="true"] { background: var(--highlight); border-color: var(--ink3); color: var(--ink); }
   .type-filter:disabled { opacity: 0.35; cursor: default; }
   .type-filter:focus-visible { outline: 2px solid var(--ink3); outline-offset: 2px; }
+  @media (max-width: 768px) {
+    .type-filter { font-size: 0.72rem; }
+  }
   .region-group .entry[hidden], .entry-group[hidden] { display: none; }
   .region-group[hidden] { display: none; }
   .research-list:not(.is-filtered) .region-group:first-of-type .region-heading,

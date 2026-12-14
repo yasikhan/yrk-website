@@ -318,6 +318,7 @@ body {
   .entry { grid-template-columns: 1fr; gap: 0.2rem; }
   .entry-title { font-size: 0.97rem; }
   .entry-meta { font-size: 0.78rem; }
+  .content-body a.entry-output { font-size: 0.72rem; }
   .content-body.essay h1 { font-size: 1.9rem; }
   .content-body .essay-subtitle { font-size: 1.1rem; }
   .content-body .essay-text p { font-size: 1.08rem; line-height: 1.62; }
