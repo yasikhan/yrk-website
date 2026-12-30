@@ -255,6 +255,9 @@
     transform-origin: bottom center;
     container-type: size;
   }
+  .quiet-book { transition: transform 0.25s ease; }
+  .quiet-book:hover, .quiet-book:focus-visible { transform: translateY(-7%); filter: none; }
+  @media (prefers-reduced-motion: reduce) { .quiet-book { transition: none; } }
   .book-spine-label {
     position: absolute;
     left: 50%; bottom: 50%;
@@ -480,6 +483,13 @@
        data-label="portfolio" aria-label="Portfolio">
       <img src="assets/img/book-sketch.png" alt="">
       <span class="book-spine-label">portfolio</span>
+    </a>
+
+    <!-- Unlabeled on purpose: the hidden way in to the reading log -->
+    <a class="scene-img book-img quiet-book" href="reading.html"
+       style="left: 73%; bottom: 25%; width: 5%; height: 31%; z-index: 14;"
+       aria-label="Reading">
+      <img src="assets/img/book-sketch.png" alt="">
     </a>
 
     <!-- Phone (right end) -->

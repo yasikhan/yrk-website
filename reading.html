@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HDQVY13387"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HDQVY13387');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading — Yasmeena (Yasi) Khan</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader-italic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/libre-caslon-display-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/YasiHand-Regular.woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  /* Four columns: year and month in the left margin, text, stars in the right margin. */
+  .content-body.reading { max-width: 1010px; --year: 5.6rem; --month: 6.4rem; --stars: 5.6rem; }
+  .reading h1, .reading-years { margin-left: calc(var(--year) + var(--month)); }
+  .reading h1 { display: block; font-size: 2.9rem; margin-bottom: 0.9rem; }
+  .reading h1::after { display: none; }
+  .reading-years {
+    margin-bottom: 4.5rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem;
+    font-size: 1.05rem; font-style: italic; font-variant-numeric: oldstyle-nums;
+  }
+  .content-body .reading-years a { color: var(--ink3); }
+  .content-body .reading-years a:hover { color: var(--link); }
+  .content-body .reading-years a:focus-visible { outline: 2px solid var(--ink3); outline-offset: 3px; }
+
+  .reading-year {
+    display: grid; grid-template-columns: var(--year) var(--month) minmax(0, 1fr) var(--stars);
+    scroll-margin-top: 5rem;
+  }
+  .reading-year + .reading-year { margin-top: 6rem; }
+  .reading-list { grid-column: 3; }
+  .content-body .reading-year h2 {
+    grid-column: 1; align-self: start;
+    position: sticky; top: 5rem;
+    margin: -0.35rem 0 0; font-size: 2.3rem; line-height: 1;
+    font-variant-numeric: oldstyle-nums;
+  }
+  .content-body .reading-year h2::after { display: none; }
+
+  .reading-entry { position: relative; }
+  .reading-entry + .reading-entry { margin-top: 0.85rem; }
+  .reading-entry.open + .reading-entry { margin-top: 2.6rem; }
+  .reading-title {
+    display: inline;
+    font-family: var(--body); font-weight: 400; font-size: 1.42rem; line-height: 1.3;
+    color: var(--ink); text-wrap: pretty;
+  }
+  .reading-title cite { font-style: italic; }
+  .reading-author { display: inline-block; }
+  /* display: inline lets a long title wrap mid-line like the plain ones. */
+  .reading-toggle {
+    display: inline; font: inherit; color: inherit; text-align: inherit;
+    background: none; border: none; cursor: pointer;
+    text-decoration: underline; text-decoration-color: var(--link-soft);
+    text-decoration-thickness: 1px; text-underline-offset: 4px;
+  }
+  .reading-toggle:hover, .open .reading-toggle { text-decoration-color: var(--link); }
+  .reading-toggle:hover { color: var(--link); }
+  .reading-toggle:focus-visible { outline: 2px solid var(--ink3); outline-offset: 3px; border-radius: 2px; }
+  .reading .essay-text { margin-top: 0.7rem; }
+  .content-body.reading .essay-text p { font-size: 1.1rem; overflow-wrap: break-word; }
+
+  /* A circled arrow marks the title as something that unfolds here, not a link away. */
+  .reading-tag {
+    display: inline-block; vertical-align: middle; padding: 0.3rem; margin: -0.45rem 0 -0.3rem 0.1rem;
+    line-height: 0; color: var(--ink3); cursor: pointer;
+  }
+  .reading-tag .ring { transition: fill 0.15s; }
+  .reading-tag .caret { transform-origin: 12px 12px; transition: transform 0.2s; }
+  .open .reading-tag .caret { transform: rotate(180deg); }
+  .open .reading-tag .ring { fill: var(--highlight); }
+  .reading-title:has(.reading-toggle:hover) + .reading-tag, .reading-tag:hover { color: var(--ink); }
+  .reading-title:has(.reading-toggle:hover) + .reading-tag .ring,
+  .reading-tag:hover .ring { fill: var(--highlight-strong); }
+
+  .reading-month {
+    position: absolute; right: calc(100% + 1.7rem); top: 0; line-height: 1.85rem;
+    font-style: italic; font-size: 0.98rem; color: var(--ink3);
+  }
+  .reading-stars {
+    position: absolute; left: calc(100% + 1.5rem); top: 0; height: 1.85rem;
+    display: flex; align-items: center; gap: 1px; color: var(--ink2);
+  }
+  .reading-stars svg { display: block; }
+  .reading-stars.gold { color: #b98a14; }
+
+  .reading-spoiler {
+    font: inherit; font-style: italic; color: var(--ink3); cursor: pointer;
+    background: var(--highlight); border: none; border-radius: 2px 1px 3px 1px; padding: 0 0.35em;
+  }
+  .reading-spoiler:hover { background: var(--highlight-strong); color: var(--ink); }
+  .reading-spoiler:focus-visible { outline: 2px solid var(--ink3); outline-offset: 2px; }
+  .essay-text span:focus { outline: none; }
+
+  @media (max-width: 1040px) {
+    .content-body.reading { max-width: 700px; }
+    .reading h1, .reading-years { margin-left: 0; }
+    .reading-year { display: block; }
+    .content-body .reading-year h2 { position: static; display: block; margin: 0 0 1.6rem; font-size: 2.1rem; }
+    .reading-month { position: static; line-height: 1.4; margin-bottom: 0.25rem; font-size: 1.05rem; }
+    .reading-stars { position: static; height: auto; }
+    /* Title on its own lines, then stars and the review tag side by side. */
+    .reading-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; }
+    .reading-month, .reading-title, .reading .essay-text { flex: 0 0 100%; min-width: 0; }
+    .reading-month { margin-bottom: 0; }
+    .reading-tag { order: 1; margin: -0.2rem 0 -0.2rem -0.4rem; padding: 0.45rem; }
+    .reading .essay-text { order: 2; margin-top: 0.3rem; }
+    .reading-entry + .reading-entry { margin-top: 1.3rem; }
+  }
+  @media (max-width: 768px) {
+    .reading h1 { font-size: 2.2rem; }
+    .reading-years { margin-bottom: 3rem; gap: 0.5rem 1.2rem; }
+    .reading-year + .reading-year { margin-top: 4rem; }
+    .reading-title { font-size: 1.25rem; }
+    .reading-entry.open + .reading-entry { margin-top: 2.3rem; }
+    .content-body.reading .essay-text p { font-size: 1.05rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .reading-tag * { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="content-nav">
+  <a class="back-btn" href="/">&larr; homepage</a>
+  <div class="page-menu">
+    <button class="page-menu-btn" type="button" aria-expanded="false" aria-controls="page-menu-list" aria-label="Menu"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M1.5 2.6 Q11 1.6 20.5 2.3 M1.5 8.3 Q11 7.6 20.5 8.1 M1.5 13.7 Q11 14.4 20.5 13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <ul class="page-menu-list" id="page-menu-list" hidden>
+      <li><a href="/about.html">About Me</a></li>
+      <li><a href="/research.html">Research</a></li>
+      <li><a href="/essays.html">Essays</a></li>
+      <li><a href="/portfolio.html">Portfolio</a></li>
+      <li class="sub"><a href="/websites.html">Websites</a></li>
+      <li class="sub"><a href="/photography.html">Photography</a></li>
+      <li><a href="/contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<main class="content-body reading">
+  <h1>Reading</h1>
+  <nav class="reading-years" id="reading-years" aria-label="Years"></nav>
+  <div id="reading-log"></div>
+</main>
+<footer class="site-footer">designed and coded by yasi khan &copy; 2026 &ndash; <a href="https://github.com/yasikhan/yrk-website">repo</a></footer>
+<script src="/js/nav.js"></script>
+<script src="/js/reading.js"></script>
+</body>
+</html>

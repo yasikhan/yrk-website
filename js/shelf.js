@@ -46,7 +46,7 @@ function bindLabel(el) {
   el.addEventListener('blur', hide);
 }
 
-document.querySelectorAll('.scene-img').forEach(bindLabel);
+document.querySelectorAll('.scene-img[data-label]').forEach(bindLabel);
 
 // ============ INIT ============
 draw();

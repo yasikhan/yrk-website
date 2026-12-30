@@ -32,8 +32,10 @@ galleries silently render their "no photos" empty state when opened directly fro
 | `websites.html` | Website-design cards, each screenshot in a hand-drawn browser frame |
 | `photography.html` | Photo gallery |
 | `contact.html` | Links |
+| `reading.html` | Hidden reading log from Goodreads. Reached only from the unlabeled book on the homepage shelf |
 | `writing.html`, `projects.html` | Redirect stubs to `research.html` / `websites.html`, mapping old `#tab` hashes. Keep them so old links work |
 | `js/nav.js` | Header menu dropdown (three-line button) on content pages |
+| `js/reading.js` | Sets the reading log from `reading/books.json` |
 | `js/frames.js` | Draws the sketched browser frame around every `.site-frame` screenshot (websites, portfolio) |
 | `css/style.css` | The only shared stylesheet: `:root` design tokens, content-page layout, `.entry` lists, footer, responsive rules |
 | `photos/` | Gallery images + `manifest.json` |
@@ -145,6 +147,21 @@ Essays live on the site, not on Substack, and the site never links to Substack. 
 
 Essay styles are the `ESSAYS` section of `css/style.css`. Essay pages are one directory down, so
 every asset path in them is root-absolute (`/css/style.css`).
+
+## Reading log (hidden)
+
+`reading.html` stays out of the menus, `sitemap.xml` and `robots.txt`, and has a `noindex` tag. Don't
+add it to them. `reading/books.json` is generated: don't edit it by hand.
+
+- `.github/workflows/reading.yml` runs `scripts/reading.py sync` daily and pushes any new books to
+  `main`, so pull before editing. It reads Goodreads' public widget (there is no API or RSS any
+  more), which cuts long reviews to their opening lines. Those are marked `"cut": true`.
+- To fill in full reviews, export from Goodreads (My Books > Import and export), then run
+  `python3 scripts/reading.py import <csv>`. Never commit the CSV: the repo is public.
+- A book with no read date uses its date added. Undated books added in August 2020 are left out,
+  being from before Yasi tracked their reading.
+- GitHub pauses scheduled workflows after 60 days without repo activity. Turn it back on from the
+  Actions tab.
 
 ## Adding a website
 

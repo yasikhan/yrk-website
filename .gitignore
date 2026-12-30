@@ -1,2 +1,5 @@
 # macOS Finder metadata
 .DS_Store
+
+# Goodreads exports: hold private notes and unread shelves; the repo is public
+*goodreads_library_export*.csv
