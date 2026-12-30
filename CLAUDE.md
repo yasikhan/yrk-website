@@ -32,7 +32,7 @@ galleries silently render their "no photos" empty state when opened directly fro
 | `websites.html` | Website-design cards, each screenshot in a hand-drawn browser frame |
 | `photography.html` | Photo gallery |
 | `contact.html` | Links |
-| `reading.html` | Hidden reading log from Goodreads. Reached only from "read at least 52 books a year" on `about.html` |
+| `reading.html` | Reading log from Goodreads. Reached from its book on the homepage shelf and from `about.html`, but not in any menu |
 | `writing.html`, `projects.html` | Redirect stubs to `research.html` / `websites.html`, mapping old `#tab` hashes. Keep them so old links work |
 | `js/nav.js` | Header menu dropdown (three-line button) on content pages |
 | `js/reading.js` | Sets the reading log from `reading/books.json` |
@@ -148,7 +148,7 @@ Essays live on the site, not on Substack, and the site never links to Substack. 
 Essay styles are the `ESSAYS` section of `css/style.css`. Essay pages are one directory down, so
 every asset path in them is root-absolute (`/css/style.css`).
 
-## Reading log (hidden)
+## Reading log (not in the menu)
 
 `reading.html` stays out of the menus, `sitemap.xml` and `robots.txt`, and has a `noindex` tag. Don't
 add it to them. `reading/books.json` is generated: don't edit it by hand.
@@ -158,6 +158,8 @@ add it to them. `reading/books.json` is generated: don't edit it by hand.
   more), which cuts long reviews to their opening lines. Those are marked `"cut": true`.
 - To fill in full reviews, export from Goodreads (My Books > Import and export), then run
   `python3 scripts/reading.py import <csv>`. Never commit the CSV: the repo is public.
+- Gold stars mark books on the Goodreads `favorites` shelf, not every five-star book, and the star
+  button shows only those. Change them on Goodreads, not here.
 - A book with no read date uses its date added. Anything read before 2022 is left out (`FIRST_YEAR`
   in the script).
 - GitHub pauses scheduled workflows after 60 days without repo activity. Turn it back on from the

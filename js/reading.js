@@ -12,8 +12,6 @@
   var jump = document.getElementById('reading-years');
   var filter = document.getElementById('reading-filter');
   var all = [];
-  // Goodreads ids the 5 star button skips.
-  var SKIP = ['5592', '245646152', '244382759', '869332', '41400316', '127282778'];
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -35,8 +33,9 @@
     return title.length > 60 && title.indexOf(': ') > 3 ? title.slice(0, title.indexOf(': ')) : title;
   }
 
-  function stars(rating) {
-    var box = el('span', 'reading-stars' + (rating === 5 ? ' gold' : ''));
+  // Gold is for books on the Goodreads favorites shelf, not for every five.
+  function stars(rating, gold) {
+    var box = el('span', 'reading-stars' + (gold ? ' gold' : ''));
     box.setAttribute('role', 'img');
     box.setAttribute('aria-label', rating + (rating === 1 ? ' star' : ' stars'));
     var svg = '';
@@ -144,7 +143,7 @@
     head.appendChild(el('span', 'reading-author', 'by ' + typeset(book.author)));
     if (month) item.appendChild(el('div', 'reading-month', month));
     item.appendChild(head);
-    if (book.rating) item.appendChild(stars(book.rating));
+    if (book.rating) item.appendChild(stars(book.rating, book.favorite));
     if (toggle) {
       // The arrow repeats the title's button for the mouse; screen readers only need the button.
       var tag = el('span', 'reading-tag');
@@ -212,9 +211,7 @@
   filter.addEventListener('click', function() {
     var only = filter.getAttribute('aria-pressed') !== 'true';
     filter.setAttribute('aria-pressed', only);
-    render(only ? all.filter(function(book) { 
-      return book.rating === 5 && SKIP.indexOf(book.id) < 0;
-    }) : all);
+    render(only ? all.filter(function(book) { return book.favorite; }) : all);
   });
 
   fetch('/reading/books.json', { cache: 'no-cache' })

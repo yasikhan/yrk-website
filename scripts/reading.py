@@ -9,7 +9,8 @@ reviews cut short. The export has full reviews, but only the earliest date of a 
 So the two are merged, and neither one removes a book the other added.
 
 A book's "reads" are "YYYY-MM-DD", "YYYY-MM" or "YYYY", newest first. "cut" marks a review that
-is only the opening lines; the next import replaces it.
+is only the opening lines; the next import replaces it. "favorite" marks a book on the
+Goodreads "favorites" shelf: those get gold stars, and the star button shows only them.
 
 A book with no read date uses the date it was added to Goodreads instead. Anything read
 before 2022 is left out.
@@ -17,10 +18,12 @@ before 2022 is left out.
 import csv
 import datetime
 import html
+import http.client
 import json
 import os
 import re
 import sys
+import time
 import urllib.request
 
 USER = '120161200'
@@ -28,6 +31,9 @@ WIDGET = (f'https://www.goodreads.com/review/custom_widget/{USER}?num_books=100&
           '&show_author=1&show_cover=1&show_rating=1&show_review=1&show_title=1'
           '&sort=date_read&order=d')
 FIRST_YEAR = '2022'
+# The widget above ignores any shelf but "read"; this plainer one doesn't.
+FAVORITES = (f'https://www.goodreads.com/review/grid_widget/{USER}?num_books=100&shelf=favorites'
+             '&sort=date_read&order=d')
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'reading', 'books.json')
 
 
@@ -106,6 +112,12 @@ def import_export(path):
         book['rating'] = number(row['My Rating'])
         book['review'] = plain_review(row['My Review'])
         book.pop('cut', None)
+        if 'favorites' not in re.split(r',\s*', row['Bookshelves']):
+            book.pop('favorite', None)
+        else:
+            # Goodreads leaves the odd favorite out of its public list. "export" keeps sync from
+            # reading that as a removal; once sync sees the book listed, it becomes true.
+            book.setdefault('favorite', 'export')
         date = row['Date Read'].replace('/', '-')
         if date and not any(date.startswith(r) or r.startswith(date[:7]) for r in book['reads']):
             if int(row['Read Count'] or 0) <= 1:
@@ -151,7 +163,7 @@ def in_order(dates):
     return set(max(best, key=len, default=[]))
 
 
-def sync(js, today):
+def sync(js, favorites_js, today):
     seen = parse_widget(js)
     if not seen:
         sys.exit('The Goodreads widget came back empty or changed shape. Nothing was changed.')
@@ -179,6 +191,18 @@ def sync(js, today):
                 book['reads'].insert(0, above)
                 print('read again:' if len(book['reads']) > 1 else 'now dated:', s['title'])
         update(book, s)
+
+    # Goodreads answers with the whole read shelf if it doesn't like the request, so check.
+    favorites = set(re.findall(r'/review/show/(\d+)', favorites_js))
+    if 'shelf=favorites' not in favorites_js or not favorites:
+        print('No favorites list from Goodreads. Gold stars left as they were.')
+    else:
+        ids = set(re.findall(r'/books/\w+/(\d+)\.', favorites_js))
+        for book in books:
+            if book.get('rid') in favorites or book['id'] in ids:
+                book['favorite'] = True
+            elif book.get('favorite') is True and len(favorites) < 100:
+                del book['favorite']  # was listed, now isn't: taken off the shelf
     save(books)
 
 
@@ -200,14 +224,23 @@ def update(book, s):
     book.setdefault('rating', 0)
 
 
+def fetch(url):
+    request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    for attempt in range(5):  # Goodreads sometimes drops the connection partway
+        try:
+            with urllib.request.urlopen(request, timeout=60) as r:
+                return r.read().decode('utf-8')
+        except (OSError, http.client.HTTPException):
+            if attempt == 4:
+                raise
+            time.sleep(15 * (attempt + 1))
+
+
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == 'import':
         import_export(sys.argv[2])
     elif len(sys.argv) == 2 and sys.argv[1] == 'sync':
-        request = urllib.request.Request(WIDGET, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(request, timeout=60) as r:
-            js = r.read().decode('utf-8')
-        sync(js, datetime.date.today().isoformat())
+        sync(fetch(WIDGET), fetch(FAVORITES), datetime.date.today().isoformat())
     else:
         sys.exit(__doc__)
 
