@@ -22,11 +22,25 @@
 <style>
   /* Four columns: year and month in the left margin, text, stars in the right margin. */
   .content-body.reading { max-width: 1010px; --year: 5.6rem; --month: 6.4rem; --stars: 5.6rem; }
-  .reading h1, .reading-years { margin-left: calc(var(--year) + var(--month)); }
+  .reading h1, .reading-bar { margin-left: calc(var(--year) + var(--month)); }
   .reading h1 { display: block; font-size: 2.9rem; margin-bottom: 0.9rem; }
   .reading h1::after { display: none; }
+  .reading-bar {
+    margin-bottom: 4.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.8rem;
+  }
+  /* Five stars in a pencil outline; pressed, they turn gold and only those books stay. */
+  .reading-filter {
+    display: inline-flex; align-items: center; gap: 2px; padding: 0.45rem 0.7rem;
+    color: var(--ink3); background: none; cursor: pointer;
+    border: 1.1px solid var(--ink4); border-radius: 14px 11px 15px 12px;
+    transition: color 0.15s, background 0.15s;
+  }
+  .reading-filter svg { display: block; }
+  .reading-filter:hover { background: var(--highlight); color: var(--ink); }
+  .reading-filter[aria-pressed="true"] { color: #b98a14; border-color: #b98a14; background: none; }
+  .reading-filter:focus-visible { outline: 2px solid var(--ink3); outline-offset: 3px; }
   .reading-years {
-    margin-bottom: 4.5rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem;
+    display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem;
     font-size: 1.05rem; font-style: italic; font-variant-numeric: oldstyle-nums;
   }
   .content-body .reading-years a { color: var(--ink3); }
@@ -109,7 +123,7 @@
 
   @media (max-width: 1040px) {
     .content-body.reading { max-width: 700px; }
-    .reading h1, .reading-years { margin-left: 0; }
+    .reading h1, .reading-bar { margin-left: 0; }
     .reading-year { display: block; }
     .content-body .reading-year h2 { position: static; display: block; margin: 0 0 1.6rem; font-size: 2.1rem; }
     .reading-month { position: static; line-height: 1.4; margin-bottom: 0.25rem; font-size: 1.05rem; }
@@ -124,7 +138,8 @@
   }
   @media (max-width: 768px) {
     .reading h1 { font-size: 2.2rem; }
-    .reading-years { margin-bottom: 3rem; gap: 0.5rem 1.2rem; }
+    .reading-bar { margin-bottom: 3rem; }
+    .reading-years { gap: 0.5rem 1.2rem; }
     .reading-year + .reading-year { margin-top: 4rem; }
     .reading-title { font-size: 1.25rem; }
     .reading-entry.open + .reading-entry { margin-top: 2.3rem; }
@@ -151,7 +166,10 @@
 </nav>
 <main class="content-body reading">
   <h1>Reading</h1>
-  <nav class="reading-years" id="reading-years" aria-label="Years"></nav>
+  <div class="reading-bar">
+    <nav class="reading-years" id="reading-years" aria-label="Years"></nav>
+    <button class="reading-filter" id="reading-filter" type="button" aria-pressed="false" aria-label="Only 5 stars"></button>
+  </div>
   <div id="reading-log"></div>
 </main>
 <footer class="site-footer">designed and coded by yasi khan &copy; 2026 &ndash; <a href="https://github.com/yasikhan/yrk-website">repo</a></footer>

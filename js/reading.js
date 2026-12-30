@@ -10,6 +10,8 @@
   ];
   var log = document.getElementById('reading-log');
   var jump = document.getElementById('reading-years');
+  var filter = document.getElementById('reading-filter');
+  var all = [];
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -170,6 +172,7 @@
 
   function render(books) {
     var years = {};
+    log.textContent = jump.textContent = '';
     books.forEach(function(book) {
       // A reread is listed under each reading, with its review every time.
       (book.reads.length ? book.reads : ['']).forEach(function(date) {
@@ -200,12 +203,22 @@
       });
       log.appendChild(section);
     });
-
-    var target = location.hash && document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView();
   }
+
+  // Months are named on the first book shown, so the filter re-sets the whole list.
+  filter.innerHTML = stars(5).innerHTML;
+  filter.addEventListener('click', function() {
+    var only = filter.getAttribute('aria-pressed') !== 'true';
+    filter.setAttribute('aria-pressed', only);
+    render(only ? all.filter(function(book) { return book.rating === 5; }) : all);
+  });
 
   fetch('/reading/books.json', { cache: 'no-cache' })
     .then(function(r) { return r.json(); })
-    .then(render);
+    .then(function(books) {
+      all = books;
+      render(all);
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
+    });
 })();
