@@ -26,14 +26,16 @@
   .reading h1 { display: block; font-size: 2.9rem; margin-bottom: 0.9rem; }
   .reading h1::after { display: none; }
   .reading-bar {
-    margin-bottom: 4.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.8rem;
+    position: relative; margin-bottom: 4.5rem;
   }
-  /* Five stars in a pencil outline; pressed, they turn gold and only those books stay. */
+  /* Five stars in a pencil outline, sitting over the ratings so its stars line up with theirs. */
   .reading-filter {
-    display: inline-flex; align-items: center; gap: 2px; padding: 0.45rem 0.7rem;
+    position: absolute; left: calc(100% - var(--stars) + 1.5rem); top: 50%;
+    transform: translate(calc(-0.7rem - 1px), -50%);
+    display: flex; gap: 1px; padding: 0.45rem 0.7rem;
     color: var(--ink3); background: none; cursor: pointer;
-    border: 1.1px solid var(--ink4); border-radius: 14px 11px 15px 12px;
-    transition: color 0.15s, background 0.15s;
+    border: 1px solid var(--ink4); border-radius: 14px 11px 15px 12px;
+    transition: color 0.15s, background 0.15s, border-color 0.15s;
   }
   .reading-filter svg { display: block; }
   .reading-filter:hover { background: var(--highlight); color: var(--ink); }
@@ -124,6 +126,8 @@
   @media (max-width: 1040px) {
     .content-body.reading { max-width: 700px; }
     .reading h1, .reading-bar { margin-left: 0; }
+    .reading-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.8rem; }
+    .reading-filter { position: static; transform: none; }
     .reading-year { display: block; }
     .content-body .reading-year h2 { position: static; display: block; margin: 0 0 1.6rem; font-size: 2.1rem; }
     .reading-month { position: static; line-height: 1.4; margin-bottom: 0.25rem; font-size: 1.05rem; }
@@ -168,7 +172,7 @@
   <h1>Reading</h1>
   <div class="reading-bar">
     <nav class="reading-years" id="reading-years" aria-label="Years"></nav>
-    <button class="reading-filter" id="reading-filter" type="button" aria-pressed="false" aria-label="Only 5 stars"></button>
+    <button class="reading-filter" id="reading-filter" type="button" aria-pressed="false" aria-label="5 star reads"></button>
   </div>
   <div id="reading-log"></div>
 </main>

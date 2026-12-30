@@ -12,6 +12,8 @@
   var jump = document.getElementById('reading-years');
   var filter = document.getElementById('reading-filter');
   var all = [];
+  // Goodreads ids the 5 star button skips.
+  var SKIP = ['5592', '245646152', '244382759', '869332', '41400316', '127282778'];
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -210,7 +212,9 @@
   filter.addEventListener('click', function() {
     var only = filter.getAttribute('aria-pressed') !== 'true';
     filter.setAttribute('aria-pressed', only);
-    render(only ? all.filter(function(book) { return book.rating === 5; }) : all);
+    render(only ? all.filter(function(book) { 
+      return book.rating === 5 && SKIP.indexOf(book.id) < 0;
+    }) : all);
   });
 
   fetch('/reading/books.json', { cache: 'no-cache' })
