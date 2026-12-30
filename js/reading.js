@@ -156,7 +156,9 @@
       var flip = function() {
         if (!text) {
           text = item.appendChild(review(book.review));
-          var when = el('time', 'reading-date', longDate(date));
+          // Reads run newest first, so every one but the last is a reread.
+          var reread = book.reads.indexOf(date) < book.reads.length - 1;
+          var when = el('time', 'reading-date', longDate(date) + (reread ? ', reread' : ''));
           when.dateTime = date;
           text.prepend(when);
           text.hidden = true;
