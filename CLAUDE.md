@@ -32,7 +32,7 @@ galleries silently render their "no photos" empty state when opened directly fro
 | `websites.html` | Website-design cards, each screenshot in a hand-drawn browser frame |
 | `photography.html` | Photo gallery |
 | `contact.html` | Links |
-| `reading.html` | Hidden reading log from Goodreads. Reached only from the unlabeled book on the homepage shelf |
+| `reading.html` | Hidden reading log from Goodreads. Reached only from "read at least 52 books a year" on `about.html` |
 | `writing.html`, `projects.html` | Redirect stubs to `research.html` / `websites.html`, mapping old `#tab` hashes. Keep them so old links work |
 | `js/nav.js` | Header menu dropdown (three-line button) on content pages |
 | `js/reading.js` | Sets the reading log from `reading/books.json` |
@@ -158,8 +158,8 @@ add it to them. `reading/books.json` is generated: don't edit it by hand.
   more), which cuts long reviews to their opening lines. Those are marked `"cut": true`.
 - To fill in full reviews, export from Goodreads (My Books > Import and export), then run
   `python3 scripts/reading.py import <csv>`. Never commit the CSV: the repo is public.
-- A book with no read date uses its date added. Undated books added in August 2020 are left out,
-  being from before Yasi tracked their reading.
+- A book with no read date uses its date added. Anything read before 2022 is left out (`FIRST_YEAR`
+  in the script).
 - GitHub pauses scheduled workflows after 60 days without repo activity. Turn it back on from the
   Actions tab.
 

@@ -2492,8 +2492,7 @@
  {
   "id": "19288043",
   "reads": [
-   "2022-10-17",
-   "2021-10-17"
+   "2022-10-17"
   ],
   "title": "Gone Girl",
   "author": "Gillian Flynn",
@@ -3417,48 +3416,5 @@
   "rating": 2,
   "review": "",
   "rid": "4618852893"
- },
- {
-  "id": "11741",
-  "reads": [
-   "2021-08"
-  ],
-  "title": "Housekeeping",
-  "author": "Marilynne Robinson",
-  "rating": 3,
-  "review": "",
-  "rid": "4662481309"
- },
- {
-  "id": "55298339",
-  "reads": [
-   "2021-01"
-  ],
-  "title": "American Estrangement: Stories",
-  "author": "Said Sayrafiezadeh",
-  "rating": 4,
-  "review": "",
-  "rid": "4195249835"
- },
- {
-  "id": "51901147",
-  "reads": [
-   "2020-01"
-  ],
-  "title": "The Ballad of Songbirds and Snakes",
-  "author": "Suzanne Collins",
-  "rating": 3,
-  "review": "I've read this book twice; each time it reminds me of how interesting and also exhausting it can be when the villain (or a strongly unlikeable character) is the first-person protagonist. Unlike the actual Hunger Games series, where you're rooting for Katniss, this book doesn't shy away from the inherent moral vacancy that Snow possesses. It does work to make him compelling, and his story is interesting, but in novel form I found Lucy Gray to be a manic pixie dream girl with limited personality beyond inspiring Snow to think about doing less evil things, occasionally.<br/><br/>Suzanne Collins is an excellent, excellent writer, who doesn't get nearly enough credit for how effectively her books satirize war and consumer culture—they're YA only because they're not officially \"literary,\" but the themes are far more reminiscent of adult fiction. That satire is here in the prequel as well, but I believe not done quite as effectively as it is in the trilogy—Dr. Gaul, in the vein of Josef Mengele, is evil for evil's sake as opposed to a reflection of the society as it is. <br/><br/>I recommend this book to anyone who enjoyed the Hunger Games, you will be entertained by this. But you won't be blown away.",
-  "rid": "6007459670"
- },
- {
-  "id": "25899336",
-  "reads": [
-   "2019-01-10"
-  ],
-  "title": "When Breath Becomes Air",
-  "author": "Paul Kalanithi",
-  "rating": 5,
-  "review": "There are very few books in this world I would consider life-changing. Most books make an impact for a minute, a day, a week if they’re really phenomenal. But books that stay with you for a life… those are rare and few between. This is one of them."
  }
 ]

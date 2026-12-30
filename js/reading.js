@@ -116,7 +116,15 @@
     return out;
   }
 
-  function entry(book, month) {
+  // "2026-12-29" -> "December 29, 2026"; "2026-12" -> "December 2026".
+  function longDate(date) {
+    var parts = date.split('-');
+    var month = MONTHS[parts[1] - 1];
+    if (!month) return parts[0];
+    return month + (parts[2] ? ' ' + Number(parts[2]) + ', ' : ' ') + parts[0];
+  }
+
+  function entry(book, date, month) {
     var item = el('article', 'reading-entry');
     var head = el('h3', 'reading-title');
     var title = el('cite', '', typeset(shortTitle(book.title)));
@@ -145,6 +153,9 @@
       var flip = function() {
         if (!text) {
           text = item.appendChild(review(book.review));
+          var when = el('time', 'reading-date', longDate(date));
+          when.dateTime = date;
+          text.prepend(when);
           text.hidden = true;
         }
         text.hidden = !text.hidden;
@@ -160,11 +171,10 @@
   function render(books) {
     var years = {};
     books.forEach(function(book) {
-      (book.reads.length ? book.reads : ['']).forEach(function(date, i) {
+      // A reread is listed under each reading, with its review every time.
+      (book.reads.length ? book.reads : ['']).forEach(function(date) {
         var year = date.slice(0, 4);
-        // The review sits with the latest reading; earlier ones are just listed.
-        var shown = i ? Object.assign({}, book, { review: '' }) : book;
-        (years[year] = years[year] || []).push({ book: shown, date: date });
+        (years[year] = years[year] || []).push({ book: book, date: date });
       });
     });
 
@@ -185,7 +195,7 @@
       var last = '';
       years[year].forEach(function(read) {
         var month = MONTHS[read.date.slice(5, 7) - 1] || '';
-        list.appendChild(entry(read.book, month === last ? '' : month));
+        list.appendChild(entry(read.book, read.date, month === last ? '' : month));
         last = month;
       });
       log.appendChild(section);

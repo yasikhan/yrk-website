@@ -6,13 +6,13 @@
 
 The widget lists the 100 most recently read books, newest first, with no dates and with long
 reviews cut short. The export has full reviews, but only the earliest date of a reread book.
-So the two are merged, and a dated book is never deleted.
+So the two are merged, and neither one removes a book the other added.
 
 A book's "reads" are "YYYY-MM-DD", "YYYY-MM" or "YYYY", newest first. "cut" marks a review that
 is only the opening lines; the next import replaces it.
 
-A book with no read date uses the date it was added to Goodreads instead. Those added in
-August 2020 are left out: that was a bulk add of books read before Yasi started tracking.
+A book with no read date uses the date it was added to Goodreads instead. Anything read
+before 2022 is left out.
 """
 import csv
 import datetime
@@ -27,7 +27,7 @@ USER = '120161200'
 WIDGET = (f'https://www.goodreads.com/review/custom_widget/{USER}?num_books=100&shelf=read'
           '&show_author=1&show_cover=1&show_rating=1&show_review=1&show_title=1'
           '&sort=date_read&order=d')
-BEFORE_TRACKING = '2020/08'
+FIRST_YEAR = '2022'
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'reading', 'books.json')
 
 
@@ -40,12 +40,15 @@ def load():
 
 
 def save(books):
-    # Undated books keep their existing order, after everything dated.
+    for b in books:
+        b['reads'] = [r for r in b['reads'] if r >= FIRST_YEAR]
+    books = [b for b in books if b['reads']]
     books.sort(key=lambda b: latest(b), reverse=True)
     text = json.dumps(books, ensure_ascii=False, indent=1) + '\n'
     os.makedirs(os.path.dirname(DATA), exist_ok=True)
     with open(DATA, 'w', encoding='utf-8') as f:
         f.write(text)
+    return books
 
 
 def latest(book):
@@ -92,12 +95,6 @@ def import_export(path):
     if not rows:
         sys.exit('No read books in that file. Is it a Goodreads export?')
 
-    skipped = {r['Book Id'] for r in rows
-               if not r['Date Read'] and r['Date Added'].startswith(BEFORE_TRACKING)}
-    rows = [r for r in rows if r['Book Id'] not in skipped]
-    # A skipped book stays if sync has since seen it read.
-    books = [b for b in books if b['id'] not in skipped or b['reads']]
-
     for row in rows:
         book = by_id.get(row['Book Id'])
         if not book:
@@ -116,8 +113,7 @@ def import_export(path):
             book['reads'] = sorted(book['reads'] + [date], reverse=True)
         if not book['reads']:
             book['reads'] = [row['Date Added'].replace('/', '-')]
-    save(books)
-    print(f'{len(books)} books on the site, {len(skipped)} from before tracking left out')
+    print(f'{len(save(books))} books on the site')
 
 
 # ---------- sync ----------
