@@ -1,5 +1,29 @@
 [
  {
+  "id": "140225",
+  "reads": [
+   "2026-12-31",
+   "2022-11-17"
+  ],
+  "title": "The Voyage of the Dawn Treader",
+  "author": "C.S. Lewis",
+  "rating": 5,
+  "review": "Voyage of the Dawn Treader is the only other 5-star (apart from the Lion, Witch, and the Wardrobe), in this series, I think. The entire subplot with Eustace has the humanity that the other relationships in the prior Chronicles misses (e.g., you could NOT get me to care about Shasta or Caspian in his own book). And the beautiful description of those very strange islands at the end of the world is haunting. Also the concept of \"Aslan's Country\" (an allegory for Heaven, of course) but the idea that you could sail east forever to reach it - and the <spoiler>beautiful and tragic ending of Reepicheep, the fittest ending for the bravest mouse of all time</spoiler> was absolutely magical.",
+  "rid": "5116044720"
+ },
+ {
+  "id": "121749",
+  "reads": [
+   "2026-12-31",
+   "2022-11-16"
+  ],
+  "title": "Prince Caspian",
+  "author": "C.S. Lewis",
+  "rating": 3,
+  "review": "A reread. Prince Caspian doesn't reach the highs of The Magician's Nephew or the Lion, the Witch, and the Wardrobe - in part because the villain of this story, I think, was pretty weak compared to the spectacular figure of the White Witch. Caspian himself is also fairly boring and projectable (at least in this book). Aslan is also mostly absent from this narrative, which I think doesn't help the cause much. Also, I don't like Lewis's disdain for Susan beginning to come through in this book, as if it's her fault she's beautiful! She could have been such a strong character but instead he makes her bothersome and always subject to the rule of her brother.",
+  "rid": "5116044311"
+ },
+ {
   "id": "84119",
   "reads": [
    "2026-12-30"
@@ -8,8 +32,7 @@
   "title": "The Horse and His Boy",
   "author": "C.S. Lewis",
   "rating": 3,
-  "review": "Edward Said would have had a field day with this book, but at least the racial stereotyping is kind of hilarious (e.g., the \"Calorman\" just quote poets every other sentence). Unfortunately, it doesn't live up to the other Narnia books; f…",
-  "cut": true
+  "review": "Edward Said would have had a field day with this book, but at least the racial stereotyping is kind of hilarious (e.g., the \"Calorman\" just quote poets every other sentence). Unfortunately, it doesn't live up to the other Narnia books; for one, Aslan seems out-of-character in this plotline, and it's strange to think that the Jesus figure only has power within Narnia as opposed to across the entire world. The main characters in this one, Aravis and Shasta, also can't live up to any of the intriguing sketches of the other great figures in Narnian literature."
  },
  {
   "id": "64341",
@@ -482,6 +505,17 @@
   "rating": 1,
   "review": "i am shocked this book was published before generative ai. if it had been published any later, i would have said it was a clear example of 4o prose. that is to say, awful. that is to say, lazy tripartite constructions, inscrutable and unbelievable characters, a plot that makes a sieve look solid. the feminism in this book is so on the nose and pointed it makes de beauvoir look eminently subtle, as if she could be a men's rights activist. <br/><br/>",
   "rid": "8507812444"
+ },
+ {
+  "id": "222490389",
+  "reads": [
+   "2026-02-01"
+  ],
+  "rid": "9237157085",
+  "title": "Alchemised",
+  "author": "SenLinYu",
+  "rating": 1,
+  "review": "i had to give this 1 star instead of a half because at least i finished it, but my god, my memories of it are just the incredibly questionable and dubious <spoiler>approach to consent woven through this book</spoiler> and the absolute slog it took to read it, with all the extraneous details and limited plot intrigue. dramione fan fiction should probably be banned for the good of humanity. i am shocked this is as popular as it is."
  },
  {
   "id": "223001257",
@@ -2522,26 +2556,6 @@
   "title": "Trust",
   "author": "Hernan Diaz",
   "rating": 4,
-  "review": ""
- },
- {
-  "id": "140225",
-  "reads": [
-   "2022-11-17"
-  ],
-  "title": "The Voyage of the Dawn Treader",
-  "author": "C.S. Lewis",
-  "rating": 3,
-  "review": ""
- },
- {
-  "id": "121749",
-  "reads": [
-   "2022-11-16"
-  ],
-  "title": "Prince Caspian",
-  "author": "C.S. Lewis",
-  "rating": 3,
   "review": ""
  },
  {
